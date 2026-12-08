@@ -30,7 +30,7 @@
       ></canvas><aside id="hero-panel"><button id="lord-portrait" title="Vybrat a najít lorda · H"><canvas id="lord-face" width="100" height="120"></canvas></button><div id="lord-meta"><strong id="lord-name">Lord Miroslav</strong
           ><span>♥ <b id="lord-health">100 / 100</b></span><div class="meter health"><i id="lord-health-bar"></i></div><span>Náklad <b id="lord-load">0 / 30</b></span><div class="meter"><i id="lord-load-bar"></i></div></div><p id="lord-status">Připraven k rozkazu</p><div class="hero-orders"><button id="lord-select" class="primary">Vybrat · H</button
           ><button id="lord-store">Do skladu</button
-          ><button id="lord-stop" title="Zastavit lorda">■</button></div><div class="hero-orders"><button id="lord-village">Správa obce</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><button id="q">1 Výpad</button><button id="w">2 Pokřik</button
+          ><button id="lord-stop" title="Zastavit lorda">■</button></div><div class="hero-orders"><button id="lord-village">Správa obce</button><button id="lord-army">Vojsko</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><button id="q">1 Výpad</button><button id="w">2 Pokřik</button
           ><button id="e">3 Léčení</button></div></aside><div id="panel"><div id="categories"><button data-category="settlement" class="active">⌂ Osada</button
           ><button data-category="food">♨ Jídlo</button
           ><button data-category="production">⚒ Výroba</button
@@ -39,7 +39,7 @@
           WASD kamera · Q/E otáčení · LTM výběr · PTM automatický rozkaz · H
           lord · Cesty se vyšlapávají samy
         </div></div><aside id="selection"><div id="selection-info"></div><div id="context-actions"></div></aside></div><div id="tooltip" hidden></div><div id="selection-box" hidden></div><div id="loading"><div><strong>MINILORDS</strong><div id="load-count">Připravuji panství…</div></div></div><div id="error"><article><h2>Hru nelze načíst</h2><p id="error-text"></p><button id="error-restart">Založit nový svět</button></article></div><div id="death"><article><h2>Rod vymřel</h2><p>Tvé panství zůstalo bez dědice.</p><button id="restart">Založit nový rod</button></article></div><script type="module">
-      import("./game-v082-b2c9488.min.js").catch((error) => {
+      import("./game-v082-a0fcd0c.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
