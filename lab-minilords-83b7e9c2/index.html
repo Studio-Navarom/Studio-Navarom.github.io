@@ -1100,7 +1100,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       #aim #aim-shoot{width:100%;padding:12px;font-size:16px;border-radius:10px;border:2px solid #f1cf6c;background:#7a4f24;color:#fff3cf;touch-action:none;cursor:pointer}
       #aim #aim-hint{margin:6px 0 0;font-size:12px;opacity:.8;text-align:center}
       @media (max-width:700px){#aim #aim-hint{display:none}}
-      #aim.hit{border-color:#5dbb4a}#aim.miss{border-color:#d9534f}
+      #aim[data-mode=fish]{top:64px}#aim.hit{border-color:#5dbb4a}#aim.miss{border-color:#d9534f}
       #alert-toast{position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:60;max-width:min(560px,90vw);background:#3e2e1d;color:#fff3cf;border:2px solid #f1cf6c;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;pointer-events:none}
       .needs .need{display:grid;grid-template-columns:5.5em 1fr 3.5em;align-items:center;gap:6px;margin:4px 0}
       .needs .meter.low i{background:#c4553a}
@@ -1232,7 +1232,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-4245e10.min.js").catch((error) => {
+      import("./game-v010-45ad4e6.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
