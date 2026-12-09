@@ -1168,7 +1168,8 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
           <button data-category="settlement" class="active">⌂ Osada</button
           ><button data-category="food">♨ Jídlo</button
           ><button data-category="production">⚒ Výroba</button
-          ><button data-category="defense">⚑ Opevnění</button>
+          ><button data-category="defense">⚑ Opevnění</button
+          ><button data-category="logistics">⇄ Logistika</button>
         </div>
         <div id="catalog"></div>
         <div id="build-tools" hidden>
@@ -1208,7 +1209,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-f05eb12.min.js").catch((error) => {
+      import("./game-v010-6366ec0.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
