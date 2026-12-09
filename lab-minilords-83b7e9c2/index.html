@@ -1103,7 +1103,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       #stats i{font-style:normal;font-size:10px;margin-left:2px}#stats i.up,#res-panel i.up{color:#7ad36a}#stats i.down,#res-panel i.down{color:#ff7a6a}#stats i.flat,#res-panel i.flat{color:#b9a982}
 #res-open{background:#5a4329;color:#f5dc9a;border:1px solid #b89a5c;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
 #res-panel{position:fixed;left:12px;top:58px;z-index:31;width:min(560px,calc(100% - 24px));max-height:calc(100% - 120px);overflow:auto;background:#fbf1d8;color:#3e2e1d;border:2px solid #d9b45a;border-radius:12px;padding:9px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px}
-#res-panel[hidden]{display:none}#res-panel .g-head{display:flex;justify-content:space-between;align-items:center}#res-panel .g-head button{background:none;border:0;font-size:15px;cursor:pointer}
+.danger-text{color:#b8352a}.unit-ico{font-weight:400}svg.ico{width:1.1em;height:1.1em;vertical-align:-.15em;display:inline-block}.rank{font-style:normal;color:#8a6a2a;font-size:11px;margin-left:4px}.army-sum{display:flex;flex-wrap:wrap;gap:6px}.army-sum span{background:#f3e3bb;border-radius:8px;padding:2px 7px}.army-sum .rank{font-size:12px;margin:0}#res-panel[hidden]{display:none}#res-panel .res-scope{margin-left:auto;margin-right:8px;display:flex;gap:4px}#res-panel .g-head .res-scope button{font-size:12px;padding:3px 8px;border:1px solid #d9b45a;border-radius:8px;background:#fff8e6;color:#3e2e1d;cursor:pointer}#res-panel .g-head .res-scope button.on{background:#d9b45a;color:#2b1f12;font-weight:700}#res-panel .g-head{display:flex;justify-content:space-between;align-items:center}#res-panel .g-head button{background:none;border:0;font-size:15px;cursor:pointer}
 #res-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 14px}#res-list h4{margin:6px 0 3px;font-size:13px}
 #res-list section div{display:flex;gap:6px;align-items:baseline}#res-list section div span{flex:1}#res-list section div.none{opacity:.4}#res-list i{font-style:normal;font-size:11px;width:12px}
 #res-list p{grid-column:1/-1;margin:6px 0 0;font-size:11px}
@@ -1176,7 +1176,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       <div id="inspector-body"></div>
     </aside>
     <div id="log">Panství se probouzí.</div>
-    <div id="res-panel" hidden><div class="g-head"><b>Suroviny</b><button id="res-close" type="button" aria-label="Zavřít">✕</button></div><div id="res-list"></div></div>
+    <div id="res-panel" hidden><div class="g-head"><b>Suroviny</b><span class="res-scope"><button id="res-keep" type="button" class="on">Tvrz</button><button id="res-realm" type="button">Celá říše</button></span><button id="res-close" type="button" aria-label="Zavřít">✕</button></div><div id="res-list"></div></div>
     <div id="guide" hidden><div class="g-head"><b id="guide-title"></b><button id="guide-hide" type="button" aria-label="Skrýt průvodce" title="Skrýt (znovu v ☰ → Průvodce)">✕</button></div><p id="guide-how"></p><div class="g-row"><span id="guide-count"></span><button id="guide-show" type="button"></button></div></div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
     <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="aim" hidden><div class="aim-head"><b id="aim-title">Míříš lukem</b><button id="aim-cancel" type="button" aria-label="Přestat mířit">✕</button></div><div class="aim-draw"><i id="aim-fill"></i></div><b id="aim-chance">Šance zásahu</b><button id="aim-shoot" type="button">🏹 Vystřelit</button><p id="aim-hint">Kruh kolem zvířete se stahuje a zase roztahuje. Vystřel, když je nejmenší. Blíž = větší šance. Klikni kamkoli, nebo mezerník.</p></div><div id="hud">
@@ -1205,7 +1205,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
           ><button id="lord-store">Do skladu</button
           ><button id="lord-stop" title="Zastavit lorda">■</button>
         </div>
-        <div class="hero-orders"><button id="lord-village">Správa obce</button><button id="lord-army">Vojsko</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><div id="lord-traits" title="Povahové rysy lorda: lord působí svou přítomností"></div></div>
+        <div class="hero-orders"><button id="lord-village">Správa obce</button><button id="lord-army">⚔️ Vojsko</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><div id="lord-traits" title="Povahové rysy lorda: lord působí svou přítomností"></div></div>
       </aside>
       <div id="panel">
         <div id="categories">
@@ -1253,7 +1253,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-4931312.min.js").catch((error) => {
+      import("./game-v010-d1957a3.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
