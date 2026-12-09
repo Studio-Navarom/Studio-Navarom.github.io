@@ -1089,6 +1089,16 @@ body.m.sheet-lord #selection-info{display:none}
 body.m.sheet-lord #context-actions button{min-height:42px;font-size:13px}
 body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;bottom:calc(84px + var(--safe-b));max-height:calc(100dvh - 150px);border-radius:10px}
 
+      #lord-needs{display:flex;gap:6px;font-size:11px;margin:2px 0}
+      #lord-needs span.low{color:#b8452f;font-weight:700}
+      #alert-toast{position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:60;max-width:min(560px,90vw);background:#3e2e1d;color:#fff3cf;border:2px solid #f1cf6c;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;pointer-events:none}
+      .needs .need{display:grid;grid-template-columns:5.5em 1fr 3.5em;align-items:center;gap:6px;margin:4px 0}
+      .needs .meter.low i{background:#c4553a}
+      .pack{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+      .pack .slot{border:1px solid #a88a5c;border-radius:8px;background:#f8ecd0;padding:6px 2px;text-align:center;display:flex;flex-direction:column;gap:2px}
+      .pack .slot span{font-size:22px}
+      .pack .slot small{font-size:9px;color:#6b5636}
+      .pack .slot.empty{opacity:.55}
 </style>
     <script type="importmap">
       {
@@ -1136,7 +1146,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
     </aside>
     <div id="log">Panství se probouzí.</div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
-    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="hud">
+    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="hud">
       <button id="region-open" type="button" title="Mapa krajů · M">🗺 Kraje</button>
       <canvas
         id="minimap"
@@ -1152,6 +1162,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
           <strong id="lord-name">Lord Miroslav</strong
           ><span>♥ <b id="lord-health">100 / 100</b></span>
           <div class="meter health"><i id="lord-health-bar"></i></div>
+          <div id="lord-needs" hidden></div>
           <span>Náklad <b id="lord-load">0 / 30</b></span>
           <div class="meter"><i id="lord-load-bar"></i></div>
         </div>
@@ -1209,7 +1220,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-a8b2330.min.js").catch((error) => {
+      import("./game-v010-0857ad7.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
