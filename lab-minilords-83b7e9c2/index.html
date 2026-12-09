@@ -1091,6 +1091,20 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
 
       #lord-needs{display:flex;gap:6px;font-size:11px;margin:2px 0}
       #lord-needs span.low{color:#b8452f;font-weight:700}
+      #aim{position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:61;width:min(420px,92vw);background:#3e2e1d;color:#fff3cf;border:2px solid #f1cf6c;border-radius:12px;padding:10px 14px 12px;box-shadow:0 8px 22px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none;touch-action:none}
+      #aim[hidden]{display:none}
+      #aim .aim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+      #aim .aim-head button{background:none;border:0;color:#fff3cf;font-size:18px;cursor:pointer}
+      #aim .aim-bar{position:relative;height:22px;background:#6b5236;border-radius:6px;overflow:hidden}
+      #aim #aim-zone{position:absolute;top:0;bottom:0;background:#5dbb4a}
+      #aim #aim-marker{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 4px #000}
+      #aim .aim-draw{height:8px;margin:8px 0;background:#6b5236;border-radius:4px;overflow:hidden}
+      #aim #aim-draw{display:block;height:100%;width:0;background:#f1cf6c}
+      #aim #aim-draw.ready{background:#ffe27a;box-shadow:0 0 6px #ffe27a}
+      #aim #aim-shoot{width:100%;padding:12px;font-size:16px;border-radius:10px;border:2px solid #f1cf6c;background:#7a4f24;color:#fff3cf;touch-action:none;cursor:pointer}
+      #aim #aim-hint{margin:6px 0 0;font-size:12px;opacity:.8;text-align:center}
+      @media (max-width:700px){#aim #aim-hint{display:none}}
+      #aim.hit{border-color:#5dbb4a}#aim.miss{border-color:#d9534f}
       #alert-toast{position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:60;max-width:min(560px,90vw);background:#3e2e1d;color:#fff3cf;border:2px solid #f1cf6c;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;pointer-events:none}
       .needs .need{display:grid;grid-template-columns:5.5em 1fr 3.5em;align-items:center;gap:6px;margin:4px 0}
       .needs .meter.low i{background:#c4553a}
@@ -1146,7 +1160,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
     </aside>
     <div id="log">Panství se probouzí.</div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
-    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="hud">
+    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="aim" hidden><div class="aim-head"><b id="aim-title">Míříš lukem</b><button id="aim-cancel" type="button" aria-label="Přestat mířit">✕</button></div><div class="aim-bar"><i id="aim-zone"></i><span id="aim-marker"></span></div><div class="aim-draw"><i id="aim-draw"></i></div><button id="aim-shoot" type="button">🏹 Drž = natáhnout, pusť = výstřel</button><p id="aim-hint">Pusť, když je značka v zeleném poli. Mezerník funguje taky.</p></div><div id="hud">
       <button id="region-open" type="button" title="Mapa krajů · M">🗺 Kraje</button>
       <canvas
         id="minimap"
@@ -1220,7 +1234,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-0857ad7.min.js").catch((error) => {
+      import("./game-v010-1f8d192.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
