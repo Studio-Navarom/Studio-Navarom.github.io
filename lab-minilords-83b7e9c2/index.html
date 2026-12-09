@@ -2,7 +2,7 @@
 <html lang="cs">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
     <title>MiniLords — Živé panství</title>
     <style>
@@ -1016,6 +1016,68 @@ body.dock-collapsed #dock-toggle{bottom:calc(var(--dock-gap) + env(safe-area-ins
 }
 @media(max-height:500px){:root{--dock:46dvh;}#hud{padding-bottom:8px;}}
 
+/* Phone layout: slim top bar, quest pill bottom-left, actions bottom-right, sheets on demand. */
+#m-chip,#m-bar,#m-extra,.m-only{display:none}
+body.m .m-only{display:inline}
+body.m{--sheet:min(48dvh,420px);--safe-b:env(safe-area-inset-bottom,0px);--dock:calc(78px + var(--safe-b))}
+body.m.sheet-build,body.m.sheet-lord{--dock:var(--sheet)}
+body.m header{top:calc(5px + env(safe-area-inset-top,0px));left:5px;right:5px;height:46px;padding:3px 4px 3px 3px;gap:6px;border-radius:23px;flex-wrap:nowrap}
+body.m header>strong,body.m header>#village-select,body.m header>#people-summary,body.m header>#calendar,body.m header>#speed{display:none}
+body.m header button{min-height:0}
+body.m #m-chip{display:flex;align-items:center;gap:5px;flex:none;height:40px;padding:0 9px 0 0;border-radius:20px;background:#2b2a20;border:1px solid #c4a66c;color:#f3d58a;font-size:12px}
+body.m #m-chip.selected{border-color:#f1cf6c;box-shadow:0 0 0 2px #f1cf6c66}
+body.m #m-face{width:38px;height:38px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:#b9c68a}
+body.m #stats{flex:1;min-width:0;justify-content:space-around;gap:4px;font-size:12px;overflow:hidden}
+body.m #stats b{font-size:14px}
+body.m #menu{flex:none;width:40px;height:40px;border-radius:20px;padding:0;font-size:17px}
+body.m #actions{top:calc(56px + env(safe-area-inset-top,0px));right:6px;width:min(300px,calc(100% - 12px));max-height:calc(100dvh - 150px);overflow:auto;border-radius:8px}
+body.m #actions button{min-height:40px}
+body.m #m-extra{display:grid;gap:6px;padding-top:6px;border-top:1px solid #947047}
+body.m #m-extra #speed{display:flex;gap:4px}body.m #m-extra #speed button{flex:1;background:#423e2e;color:#eddfbb}
+body.m #m-extra #village-select{max-width:none;min-height:40px}
+body.m #m-extra #calendar{color:#4b3a24;font-size:12px;text-align:center}
+body.m #m-bar{display:flex;align-items:flex-end;gap:10px;position:fixed;z-index:24;right:10px;bottom:calc(14px + var(--safe-b))}
+body.m.sheet-build #m-bar,body.m.sheet-lord #m-bar{bottom:calc(var(--sheet) + 10px)}
+body.m.placing #m-bar{display:none}
+body.m #m-bar button{min-height:0;border-radius:50%;border:2px solid #7a5a35;background:#f3e3b8;box-shadow:0 3px 8px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1}
+body.m #m-map{width:48px;height:48px;font-size:22px}
+body.m #m-build{width:64px;height:64px;font-size:26px;background:#f1cf6c}
+body.m #m-build span{font-size:10px;font-weight:600;margin-top:2px;color:#3e2e1d}
+body.m.sheet-build #m-build{background:#fff3cf;border-color:#3e2e1d}
+body.m #log{left:8px;right:auto;bottom:calc(18px + var(--safe-b));max-width:calc(100% - 150px);padding:8px 13px;border:1px solid #b89a5c;border-radius:18px;font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.m.sheet-build #log,body.m.sheet-lord #log{display:none}
+body.m.placing #log{bottom:calc(74px + var(--safe-b));max-width:calc(100% - 16px)}
+body.m #dock-toggle{display:none!important}
+body.m #hud{display:none!important}
+body.m.sheet-build #hud,body.m.sheet-lord #hud,body.m.placing #hud{display:block!important;left:0;right:0;bottom:0;height:var(--sheet);padding:10px 10px calc(10px + var(--safe-b));border-radius:16px 16px 0 0;overflow:hidden}
+body.m.placing #hud{height:auto}
+body.m #hud>*{display:none}
+body.m.sheet-build #panel,body.m.placing #panel{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr);gap:8px}
+body.m.placing #panel{display:block;height:auto}
+body.m.placing #categories,body.m.placing #catalog,body.m #hint{display:none}
+body.m #categories{display:flex;gap:4px}
+body.m #categories button{flex:1;min-height:38px;font-size:12px;padding:4px 2px;white-space:nowrap}
+body.m #catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:max-content;gap:6px;overflow-y:auto;overflow-x:hidden;align-content:start}
+body.m #catalog button{min-height:0;padding:5px 3px;font-size:12px}
+body.m #catalog canvas{width:86px;height:54px}
+body.m #build-tools{gap:6px;font-size:12px}
+body.m #build-tools button{min-height:42px;padding:4px 12px;font-size:13px}
+body.m #detail{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis}
+body.m.sheet-lord #hero-panel{display:grid;grid-row:auto;grid-column:auto;height:100%;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto;align-content:start;gap:8px;overflow:auto}
+body.m.sheet-lord #hero-panel .hero-orders,body.m.sheet-lord #hero-skills{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+body.m.sheet-lord #hero-panel button{flex:1 1 30%;min-height:42px;font-size:13px}
+body.m.sheet-lord #hud{height:auto;max-height:var(--sheet);overflow:auto}
+body.m.sheet-lord #hero-panel{height:auto;grid-template-columns:72px minmax(0,1fr)}
+body.m.sheet-lord #lord-portrait{display:block;min-height:0;height:86px;padding:0}
+body.m.sheet-lord #lord-face{width:68px;height:82px}
+body.m.sheet-lord #lord-meta{display:flex;font-size:12px;gap:4px}
+body.m.sheet-lord #lord-meta>span,body.m.sheet-lord #lord-meta>.meter{display:block}
+body.m.sheet-lord #lord-name{font-size:17px}
+body.m.sheet-lord #lord-status{grid-column:1/-1;font-size:13px}
+body.m.sheet-lord #lord-stop{display:block}
+body.m #m-extra #speed button{font-size:14px}
+body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;bottom:calc(84px + var(--safe-b));max-height:calc(100dvh - 150px);border-radius:10px}
+
 </style>
     <script type="importmap">
       {
@@ -1029,7 +1091,8 @@ body.dock-collapsed #dock-toggle{bottom:calc(var(--dock-gap) + env(safe-area-ins
   <body>
     <div id="world"></div>
     <header>
-      <strong>MINILORDS · V0.10</strong><span id="stats"></span
+      <button id="m-chip" type="button" aria-label="Lord a jeho rozkazy"><canvas id="m-face" width="50" height="60"></canvas><b id="m-hp"></b></button
+      ><strong>MINILORDS · V0.10</strong><span id="stats"></span
       ><select id="village-select" aria-label="Vybraná obec"></select
       ><button
         id="people-summary"
@@ -1054,6 +1117,7 @@ body.dock-collapsed #dock-toggle{bottom:calc(var(--dock-gap) + env(safe-area-ins
       ><button id="army">Vojsko a verbování</button
       ><button id="dynasty">Rod a diplomacie</button
       ><button id="save">Uložit</button><button id="new">Nový svět</button>
+      <div id="m-extra"></div>
     </nav>
     <aside id="inspector" hidden>
       <button id="close-panel" aria-label="Zavřít">×</button>
@@ -1061,7 +1125,7 @@ body.dock-collapsed #dock-toggle{bottom:calc(var(--dock-gap) + env(safe-area-ins
     </aside>
     <div id="log">Panství se probouzí.</div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
-    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="hud">
+    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="hud">
       <button id="region-open" type="button" title="Mapa krajů · M">🗺 Kraje</button>
       <canvas
         id="minimap"
@@ -1133,7 +1197,7 @@ body.dock-collapsed #dock-toggle{bottom:calc(var(--dock-gap) + env(safe-area-ins
       </article>
     </div>
     <script type="module">
-      import("./game-v010-47b61d1.min.js").catch((error) => {
+      import("./game-v010-bfc29e8.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
