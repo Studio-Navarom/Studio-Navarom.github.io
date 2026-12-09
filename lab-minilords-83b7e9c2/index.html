@@ -1157,7 +1157,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
     </aside>
     <div id="log">Panství se probouzí.</div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
-    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="aim" hidden><div class="aim-head"><b id="aim-title">Míříš lukem</b><button id="aim-cancel" type="button" aria-label="Přestat mířit">✕</button></div><div class="aim-draw"><i id="aim-fill"></i></div><b id="aim-chance">Šance zásahu</b><button id="aim-shoot" type="button">🏹 Vystřelit</button><p id="aim-hint">Kruh kolem zvířete se sám stahuje. Čím je menší, tím líp. Klikni kamkoli, nebo stiskni mezerník.</p></div><div id="hud">
+    <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="aim" hidden><div class="aim-head"><b id="aim-title">Míříš lukem</b><button id="aim-cancel" type="button" aria-label="Přestat mířit">✕</button></div><div class="aim-draw"><i id="aim-fill"></i></div><b id="aim-chance">Šance zásahu</b><button id="aim-shoot" type="button">🏹 Vystřelit</button><p id="aim-hint">Kruh kolem zvířete se stahuje a zase roztahuje. Vystřel, když je nejmenší. Blíž = větší šance. Klikni kamkoli, nebo mezerník.</p></div><div id="hud">
       <button id="region-open" type="button" title="Mapa krajů · M">🗺 Kraje</button>
       <canvas
         id="minimap"
@@ -1231,7 +1231,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-9394377.min.js").catch((error) => {
+      import("./game-v010-0ac91c5.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
