@@ -1100,7 +1100,15 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       #aim #aim-shoot{width:100%;padding:12px;font-size:16px;border-radius:10px;border:2px solid #f1cf6c;background:#7a4f24;color:#fff3cf;touch-action:none;cursor:pointer}
       #aim #aim-hint{margin:6px 0 0;font-size:12px;opacity:.8;text-align:center}
       @media (max-width:700px){#aim #aim-hint{display:none}}
-      #guide{position:fixed;left:12px;top:58px;z-index:30;width:min(330px,calc(100% - 24px));background:#fbf1d8;color:#3e2e1d;border:2px solid #d9b45a;border-radius:12px;padding:9px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:13px;line-height:1.35}
+      #stats i{font-style:normal;font-size:10px;margin-left:2px}#stats i.up,#res-panel i.up{color:#7ad36a}#stats i.down,#res-panel i.down{color:#ff7a6a}#stats i.flat,#res-panel i.flat{color:#b9a982}
+#res-open{background:#5a4329;color:#f5dc9a;border:1px solid #b89a5c;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+#res-panel{position:fixed;left:12px;top:58px;z-index:31;width:min(560px,calc(100% - 24px));max-height:calc(100% - 120px);overflow:auto;background:#fbf1d8;color:#3e2e1d;border:2px solid #d9b45a;border-radius:12px;padding:9px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px}
+#res-panel[hidden]{display:none}#res-panel .g-head{display:flex;justify-content:space-between;align-items:center}#res-panel .g-head button{background:none;border:0;font-size:15px;cursor:pointer}
+#res-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 14px}#res-list h4{margin:6px 0 3px;font-size:13px}
+#res-list section div{display:flex;gap:6px;align-items:baseline}#res-list section div span{flex:1}#res-list section div.none{opacity:.4}#res-list i{font-style:normal;font-size:11px;width:12px}
+#res-list p{grid-column:1/-1;margin:6px 0 0;font-size:11px}
+body.m #res-open{display:none}body.m #res-panel{top:calc(62px + var(--safe-t, 0px));left:8px;width:calc(100% - 16px)}
+#guide{position:fixed;left:12px;top:58px;z-index:30;width:min(330px,calc(100% - 24px));background:#fbf1d8;color:#3e2e1d;border:2px solid #d9b45a;border-radius:12px;padding:9px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:13px;line-height:1.35}
 #guide[hidden]{display:none}#guide .g-head{display:flex;justify-content:space-between;align-items:center;gap:8px}#guide .g-head b{font-size:14px}
 #guide .g-head button{background:none;border:0;font-size:15px;cursor:pointer;color:#6b5236;padding:2px 4px}#guide p{margin:5px 0 7px}
 #guide .g-row{display:flex;justify-content:space-between;align-items:center;gap:8px}#guide .g-row span{font-size:12px;opacity:.7}
@@ -1168,6 +1176,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       <div id="inspector-body"></div>
     </aside>
     <div id="log">Panství se probouzí.</div>
+    <div id="res-panel" hidden><div class="g-head"><b>Suroviny</b><button id="res-close" type="button" aria-label="Zavřít">✕</button></div><div id="res-list"></div></div>
     <div id="guide" hidden><div class="g-head"><b id="guide-title"></b><button id="guide-hide" type="button" aria-label="Skrýt průvodce" title="Skrýt (znovu v ☰ → Průvodce)">✕</button></div><p id="guide-how"></p><div class="g-row"><span id="guide-count"></span><button id="guide-show" type="button"></button></div></div>
     <button id="dig-exit" hidden type="button" style="position:fixed;z-index:26;left:12px;bottom:calc(var(--dock) + var(--dock-gap) + 4px)">✓ Výkopy: hotovo</button>
     <button id="dock-toggle" type="button" aria-controls="hud" aria-expanded="true">▼ Sbalit ovládání</button><div id="m-bar"><button id="m-map" type="button" aria-label="Mapa krajů">🗺</button><button id="m-build" type="button" aria-label="Stavět">🔨<span>Stavět</span></button></div><div id="alert-toast" hidden></div><div id="aim" hidden><div class="aim-head"><b id="aim-title">Míříš lukem</b><button id="aim-cancel" type="button" aria-label="Přestat mířit">✕</button></div><div class="aim-draw"><i id="aim-fill"></i></div><b id="aim-chance">Šance zásahu</b><button id="aim-shoot" type="button">🏹 Vystřelit</button><p id="aim-hint">Kruh kolem zvířete se stahuje a zase roztahuje. Vystřel, když je nejmenší. Blíž = větší šance. Klikni kamkoli, nebo mezerník.</p></div><div id="hud">
@@ -1244,7 +1253,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-f3e7047.min.js").catch((error) => {
+      import("./game-v010-4931312.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
