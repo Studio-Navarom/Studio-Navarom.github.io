@@ -1161,7 +1161,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
         </div>
         <div id="catalog"></div>
         <div id="build-tools" hidden>
-          <button id="rotate">↻ R</button><button id="confirm">Založit</button
+          <button id="rotate">↻ R</button><button id="road-erase" hidden>⌫ Mazat cestu</button><button id="confirm">Založit</button
           ><button id="cancel">Zrušit · Esc</button><span id="detail"></span>
         </div>
         <div id="hint">
@@ -1197,7 +1197,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-bfc29e8.min.js").catch((error) => {
+      import("./game-v010-cdc04ed.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
