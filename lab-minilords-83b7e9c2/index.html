@@ -1076,6 +1076,17 @@ body.m.sheet-lord #lord-name{font-size:17px}
 body.m.sheet-lord #lord-status{grid-column:1/-1;font-size:13px}
 body.m.sheet-lord #lord-stop{display:block}
 body.m #m-extra #speed button{font-size:14px}
+/* Selection panel: the context actions as a two-column grid of big buttons. */
+#context-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#context-actions button{min-height:32px;font-size:12px;text-align:left;padding:4px 8px;white-space:normal}
+#context-actions button.primary,#context-actions [data-goal]{grid-column:1/-1}
+#context-actions .war-ask{grid-column:1/-1;margin:2px 0;color:#7a2618;font-weight:600}
+#selection-info .status{color:#5a4a2c;font-style:italic;margin:2px 0 6px}
+#selection-info h2+p+h2{margin-top:8px}
+#lord-store{display:none!important}
+body.m.sheet-lord #selection{display:flex!important;margin-top:8px;overflow:visible}
+body.m.sheet-lord #selection-info{display:none}
+body.m.sheet-lord #context-actions button{min-height:42px;font-size:13px}
 body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;bottom:calc(84px + var(--safe-b));max-height:calc(100dvh - 150px);border-radius:10px}
 
 </style>
@@ -1197,7 +1208,7 @@ body.m #inspector,body.m #inspector.wide{left:6px;right:6px;width:auto;top:auto;
       </article>
     </div>
     <script type="module">
-      import("./game-v010-8e6d011.min.js").catch((error) => {
+      import("./game-v010-58ef132.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
