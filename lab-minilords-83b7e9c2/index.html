@@ -1262,6 +1262,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       <p class="menu-seed" id="menu-seed"></p>
       <p class="menu-group">Hra</p>
       <button id="save">Uložit</button
+      ><button id="fullscreen" title="Hra na celou obrazovku (klávesa F11 nebo tlačítko ⛶ nahoře)">Celá obrazovka</button
       ><button id="title-menu" title="Načíst jinou pozici, nastavení, konec hry">Hlavní menu<small>pozice · nastavení · konec</small></button
       ><button id="new">Nový svět</button
       ><button id="room">Hra s přáteli</button
@@ -1357,7 +1358,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-753eaa2.min.js").catch((error) => {
+      import("./game-v010-cde9d47.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
