@@ -630,6 +630,11 @@
       #lord-meta b {
         float: right;
       }
+      #lord-age {
+        margin-top: -4px;
+        color: #7a5b38;
+        font-size: 11px;
+      }
       #lord-status {
         grid-column: 1 / 3;
         font-size: 11px;
@@ -1298,6 +1303,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
         </button>
         <div id="lord-meta">
           <strong id="lord-name">Lord Miroslav</strong
+          ><small id="lord-age"></small
           ><span>♥ <b id="lord-health">100 / 100</b></span>
           <div class="meter health"><i id="lord-health-bar"></i></div>
           <div id="lord-needs" hidden></div>
@@ -1358,7 +1364,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-fcd7fdb.min.js").catch((error) => {
+      import("./game-v010-2ef21fd.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
