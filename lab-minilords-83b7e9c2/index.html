@@ -697,6 +697,99 @@
       #inspector .feedback:empty {
         display: none;
       }
+      #inspector .chip {
+        display: inline-block;
+        padding: 1px 6px;
+        margin: 2px 2px 0 0;
+        border-radius: 8px;
+        background: #efe2bf;
+        font-size: 11px;
+      }
+      #inspector .kin {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px solid #e3d5b0;
+      }
+      #inspector .kin .controls {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      #inspector .kin select {
+        max-width: 120px;
+      }
+      #inspector .tree-gen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 4px 0 10px;
+      }
+      #inspector .kin-card {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: flex-start;
+        width: 182px;
+        padding: 6px;
+        border-radius: 8px;
+        background: #f6ecd2;
+        border: 1px solid #e0cd9f;
+        font-size: 12px;
+      }
+      #inspector .kin-card > div:not(.controls) {
+        flex: 1;
+        min-width: 0;
+      }
+      #inspector .kin-card .controls {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      #inspector .kin-card .controls button,
+      #inspector .kin-card select {
+        font-size: 11px;
+        padding: 3px 6px;
+        max-width: 100%;
+      }
+      #inspector .kin-card.ruler {
+        border: 2px solid #c9a23a;
+      }
+      #inspector .kin-card.heir {
+        border: 2px solid #6b8f4a;
+      }
+      #inspector .kin-card.dead {
+        background: #ece6d8;
+        filter: saturate(0.75);
+      }
+      #inspector .kin-card.empty {
+        align-items: center;
+        justify-content: center;
+        color: #8a7a5a;
+        min-height: 60px;
+      }
+      #inspector .kin-face {
+        width: 50px;
+        height: 60px;
+        flex: none;
+        border-radius: 6px;
+        background: #e7d6ac;
+        object-fit: cover;
+        display: inline-block;
+      }
+      #inspector .heir-tag {
+        color: #4f7a35;
+      }
+      @media (max-width: 700px) {
+        #inspector .kin-card {
+          width: calc(50% - 4px);
+          box-sizing: border-box;
+        }
+      }
       .construction-status {
         font-size: 11px;
         margin: 7px 0;
@@ -1253,7 +1346,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-1cb86c4.min.js").catch((error) => {
+      import("./game-v010-6b865de.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
