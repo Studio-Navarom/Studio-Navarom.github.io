@@ -284,6 +284,7 @@
       #actions .menu-head span{font:600 11px system-ui,sans-serif;padding:1px 6px;border:1px solid #947047;border-radius:3px;opacity:.75}
       #actions .menu-group{margin:6px 0 0;font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.65}
       #actions small{display:block;font-size:10.5px;opacity:.7;font-weight:400}
+      #actions .menu-seed{margin:0;font-size:11.5px;opacity:.75;user-select:all}
       #inspector {
         position: absolute;
         right: 10px;
@@ -1258,6 +1259,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
     </header>
     <nav id="actions" hidden>
       <p class="menu-head">Nabídka <span>Esc</span></p>
+      <p class="menu-seed" id="menu-seed"></p>
       <p class="menu-group">Hra</p>
       <button id="save">Uložit</button
       ><button id="title-menu" title="Načíst jinou pozici, nastavení, konec hry">Hlavní menu<small>pozice · nastavení · konec</small></button
@@ -1355,7 +1357,7 @@ body.m.sheet-build #guide,body.m.placing #guide{display:none}
       </article>
     </div>
     <script type="module">
-      import("./game-v010-9cfc7d0.min.js").catch((error) => {
+      import("./game-v010-ad7ebf3.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
