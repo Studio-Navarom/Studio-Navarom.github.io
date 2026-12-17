@@ -30,11 +30,12 @@
         width="180"
         height="180"
         title="Kliknutím přesuň kameru"
-      ></canvas><aside id="hero-panel"><button id="lord-portrait" title="Vybrat a najít lorda · H"><canvas id="lord-face" width="100" height="120"></canvas></button><div id="lord-meta"><strong id="lord-name">Lord Miroslav</strong
-          ><small id="lord-age"></small
-          ><span>♥ <b id="lord-health">100 / 100</b></span><div class="meter health"><i id="lord-health-bar"></i></div><div id="lord-needs" hidden></div><span>Náklad <b id="lord-load">0 / 30</b></span><div class="meter"><i id="lord-load-bar"></i></div></div><p id="lord-status">Připraven k rozkazu</p><div class="hero-orders"><button id="lord-select" class="primary">Vybrat · H</button
+      ></canvas><aside id="hero-panel"><button id="lord-portrait" title="Vybrat a najít lorda · H"><canvas id="lord-face" width="100" height="120"></canvas><span class="hkey" aria-hidden="true">H</span></button><div id="lord-meta"><div class="lord-title"><strong id="lord-name">Lord Miroslav</strong
+          ><small id="lord-age"></small></div
+          ><span>♥ <b id="lord-health">100 / 100</b></span><div class="meter health"><i id="lord-health-bar"></i></div><div id="lord-needs" hidden></div><span>Náklad <b id="lord-load">0 / 30</b></span><div class="meter"><i id="lord-load-bar"></i></div></div><p id="lord-status">Připraven k rozkazu</p><div class="hero-orders lord-ctl"><button id="lord-select" class="primary">Vybrat · H</button
           ><button id="lord-store">Do skladu</button
-          ><button id="lord-stop" title="Zastavit lorda">■</button></div><div class="hero-orders"><button id="lord-village">Správa obce</button><button id="lord-army">⚔️ Vojsko</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><div id="lord-traits" title="Povahové rysy lorda: lord působí svou přítomností"></div></div></aside><div id="panel"><div id="categories"><button data-category="settlement" class="active">⌂ Osada</button
+          ><button id="lord-gear" class="primary">🎒 Výbava a potřeby</button
+          ><button id="lord-stop" title="Zastavit lorda">■</button></div><div id="lord-work"></div><div class="hero-orders lord-rule"><button id="lord-village">Správa obce</button><button id="lord-army">⚔️ Vojsko</button><button id="lord-diplomacy">Rod a diplomacie</button></div><div id="hero-skills"><div id="lord-traits" title="Povahové rysy lorda: lord působí svou přítomností"></div></div></aside><div id="panel"><div id="categories"><button data-category="settlement" class="active">⌂ Osada</button
           ><button data-category="food">♨ Jídlo</button
           ><button data-category="production">⚒ Výroba</button
           ><button data-category="defense">⚑ Opevnění</button
@@ -48,7 +49,7 @@
           WASD kamera · Q/E otáčení · LTM výběr · PTM automatický rozkaz · H
           lord · Cesty se vyšlapávají samy
         </div></div><aside id="selection"><div id="selection-info"></div><div id="context-actions"></div></aside></div><div id="tooltip" hidden></div><div id="selection-box" hidden></div><div id="loading"><div><strong>MINILORDS</strong><div id="load-count">Připravuji panství…</div></div></div><div id="error"><article><h2>Hru nelze načíst</h2><p id="error-text"></p><button id="error-restart">Založit nový svět</button></article></div><div id="death"><article><h2>Rod vymřel</h2><p>Tvé panství zůstalo bez dědice.</p><button id="restart">Založit nový rod</button></article></div><script type="module">
-      import("./game-v010-foto-c428426.min.js").catch((error) => {
+      import("./game-v010-panel-658e76e.min.js").catch((error) => {
         document.getElementById("loading").style.display = "none";
         document.getElementById("error").style.display = "grid";
         document.getElementById("error-text").textContent = error.message;
@@ -71,5 +72,59 @@
       body.m #world{height:100dvh;width:100%;}
       body.m #tooltip{display:none!important;}
       body.m #stats>span:nth-of-type(3){display:none;} /* Planks remain in resource detail; room for population on phones. */
+
+/* Owner 2026-12-17: with the lord selected, his panel widens and takes his work buttons;
+   the right selection card hides so nothing shows twice. Narrow again for anything else. */
+#lord-portrait{position:relative}
+#lord-portrait .hkey,#lord-gear,#lord-work:empty{display:none}
+.lord-title{display:flex;flex-direction:column}
+@media (min-width:801px){
+ body.lord-wide:not(.m) #hud{grid-template-columns:180px minmax(440px,580px) minmax(0,1fr)!important}
+ body.lord-wide:not(.m) #selection{display:none!important}
+ body.lord-wide:not(.m) #hero-panel{grid-template-columns:96px minmax(0,1fr) 170px;grid-template-rows:none;grid-template-areas:"face meta ctl" "face skills ctl" "status status status" "work work work" "rule rule rule";gap:4px 10px;padding:8px 11px}
+ body.lord-wide:not(.m) #lord-portrait{grid-area:face;width:96px;height:116px;align-self:start}
+ body.lord-wide:not(.m) #lord-face{width:92px;height:110px}
+ body.lord-wide:not(.m) #lord-portrait .hkey{display:block;position:absolute;right:3px;bottom:3px;background:#5a4128;color:#f8e9be;font:600 10px sans-serif;padding:1px 5px;border-radius:3px}
+ body.lord-wide:not(.m) #lord-meta{grid-area:meta;font-size:12px;gap:4px;justify-content:flex-start}
+ body.lord-wide:not(.m) .lord-title{flex-direction:row;align-items:baseline;gap:8px}
+ body.lord-wide:not(.m) #lord-name{font-size:20px;margin:0}
+ body.lord-wide:not(.m) #lord-age{font-size:12px;margin:0}
+ body.lord-wide:not(.m) #lord-meta .meter{height:7px}
+ body.lord-wide:not(.m) #hero-skills{grid-area:skills;flex-wrap:wrap;gap:3px 4px;align-items:center;align-self:start}
+ body.lord-wide:not(.m) #hero-skills .trait{font-size:12px}body.lord-wide:not(.m) #hero-skills .watch{font-size:11px}
+ body.lord-wide:not(.m) #hero-panel .lord-ctl{grid-area:ctl;display:flex;flex-direction:column;gap:5px}
+ body.lord-wide:not(.m) #lord-select,body.lord-wide:not(.m) #lord-store{display:none}
+ body.lord-wide:not(.m) #direct-enter{order:1}body.lord-wide:not(.m) #lord-gear{display:block;order:2}body.lord-wide:not(.m) #lord-stop{order:3}
+ body.lord-wide:not(.m) #lord-stop::after{content:" Zastavit"}body.lord-wide:not(.m) #lord-stop.stopped::after{content:" Pokračovat"}
+ body.lord-wide:not(.m) #hero-panel .lord-ctl button{font-size:13px;min-height:31px;padding:3px 8px;text-align:left}
+ body.lord-wide:not(.m) #lord-status{grid-area:status;display:block;font-size:13px;line-height:18px;min-height:18px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.lord-wide:not(.m) #lord-work{grid-area:work}
+ body.lord-wide:not(.m) #lord-work #context-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0}
+ body.lord-wide #lord-work #context-actions button.primary{grid-column:auto}
+ body.lord-wide:not(.m) #lord-work #context-actions:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+ body.lord-wide:not(.m) #lord-work #context-actions:has(button:nth-child(5)) button{font-size:12px;padding:3px 5px}
+ body.lord-wide:not(.m) #lord-work #context-actions:has(button:nth-child(11)) button{min-height:26px}
+ body.lord-wide:not(.m) #hero-panel .lord-rule{grid-area:rule;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-top:1px solid #ad8b5388;padding-top:4px}
+ body.lord-wide:not(.m) #lord-work button,body.lord-wide:not(.m) #hero-panel .lord-rule button{font-size:13px;min-height:28px;padding:3px 8px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:801px) and (max-width:1250px){
+ body.lord-wide:not(.m) #hud{grid-template-columns:130px minmax(400px,500px) minmax(0,1fr)!important}
+ body.lord-wide:not(.m) #hero-panel{grid-template-columns:80px minmax(0,1fr) 150px}
+ body.lord-wide:not(.m) #lord-portrait{width:80px;height:96px}body.lord-wide:not(.m) #lord-face{width:76px;height:92px}
+ body.lord-wide:not(.m) #lord-work #context-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.lord-wide:not(.m) #lord-work button,body.lord-wide:not(.m) #hero-panel .lord-rule button,body.lord-wide:not(.m) #hero-panel .lord-ctl button{font-size:12px}
+}
+/* Phone lord sheet: the same order, work right under the status. */
+body.m.sheet-lord.lord-wide #selection{display:none!important}
+body.m.sheet-lord.lord-wide #lord-select,body.m.sheet-lord.lord-wide #lord-store{display:none}
+body.m.sheet-lord.lord-wide #lord-gear{display:block;order:2}body.m.sheet-lord.lord-wide #direct-enter{order:1}body.m.sheet-lord.lord-wide #lord-stop{order:3}
+body.m.sheet-lord.lord-wide #lord-stop::after{content:" Zastavit"}body.m.sheet-lord.lord-wide #lord-stop.stopped::after{content:" Pokračovat"}
+body.m.sheet-lord.lord-wide #hero-panel .lord-ctl button{white-space:nowrap;font-size:12px}
+body.m.sheet-lord.lord-wide .lord-title{flex-direction:row;align-items:baseline;gap:8px}
+body.m.sheet-lord.lord-wide #lord-portrait .hkey{display:none}
+body.m.sheet-lord.lord-wide #hero-panel>#lord-status{order:0}
+body.m.sheet-lord.lord-wide #lord-work{grid-column:1/-1}
+body.m.sheet-lord.lord-wide #lord-work #context-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body.m.sheet-lord.lord-wide #lord-work button{min-height:42px;font-size:12px;padding:2px 4px}
     </style></body></html>
 
