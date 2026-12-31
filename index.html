@@ -25,15 +25,24 @@
 .social a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #0b121a; font-size: 14px; font-weight: 700; }
 .social a:hover { border-color: var(--cyan); color: var(--cyan); }
 .social a:focus-visible, footer a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+/* News */
+.news-list { display: grid; gap: 16px; }
+.news-item { padding: clamp(22px, 3.4vw, 32px); }
+.news-item time { color: var(--gold); font-size: 13px; font-weight: 700; }
+.news-item h2 { font-size: clamp(23px, 2.7vw, 30px); line-height: 1.2; margin: 8px 0 12px; }
+.news-item p { max-width: 68ch; color: var(--muted); line-height: 1.7; margin: 0 0 14px; }
+.news-item .btn { margin-top: 8px; }
 .social svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 </style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "46db3f4263e3495dae9f56a1f5e0f9f0"}'></script><!-- End Cloudflare Web Analytics --></head><body>
-<div class="wrap"><header><a class="logo" href="./">STUDIO <b>NAVAROM</b></a><nav aria-label="Main navigation"><a href="#games">Games</a><a href="#support">Support</a><a href="mailto:studionavarom@gmail.com">Contact</a></nav></header>
+<div class="wrap"><header><a class="logo" href="./">STUDIO <b>NAVAROM</b></a><nav aria-label="Main navigation"><a href="#games">Games</a><a href="#news">News</a><a href="#support">Support</a><a href="mailto:studionavarom@gmail.com">Contact</a></nav></header>
 <main><div class="hero"><div><div class="kicker">Independent game studio</div><h1>Creating worlds<br>for freedom.</h1>
 <p class="lead">Explore, trade, build and conquer. Discover our browser games — play instantly in your browser, no installation required.</p>
 <a class="btn primary" href="#games">Explore our games</a>
 <div class="social" role="group" aria-label="Follow Studio Navarom">
 <a href="https://youtube.com/@studionavarom" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 5h14a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm5 3.8v6.4l5.6-3.2z"/></svg>YouTube</a>
-<a href="https://www.facebook.com/share/1ADokCzDpx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .5-1.8 1.9-1.8H17V3.8c-.5-.1-1.400-.2-2.300-.2-2.700 0-4.400 1.600-4.400 4.500v2.400H7.300v3.300h3V22z"/></svg>Facebook</a>
+<a href="https://www.facebook.com/MiniLordsGame" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .5-1.8 1.9-1.8H17V3.8c-.5-.1-1.400-.2-2.300-.2-2.700 0-4.400 1.600-4.400 4.500v2.400H7.300v3.300h3V22z"/></svg>Facebook</a>
+<a href="https://discord.gg/n345rPBaep" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.600 4.500 7.900 5.900a15 15 0 0 1 8.200 0l-.7-1.400c1.500.200 2.900.700 4.200 1.300 2.200 3.300 3.200 6.900 2.900 10.900a14 14 0 0 1-4.900 2.500l-1.100-1.800 1.600-.8a14 14 0 0 1-12.200 0l1.600.8-1.100 1.800a14 14 0 0 1-4.900-2.500c-.3-4 .7-7.600 2.900-10.900 1.300-.6 2.700-1.100 4.200-1.300zM8.700 10.300a1.700 1.900 0 1 0 0 3.800 1.700 1.900 0 1 0 0-3.800zm6.600 0a1.700 1.900 0 1 0 0 3.800 1.700 1.900 0 1 0 0-3.800z"/></svg>Discord</a>
+<a href="https://kick.com/studionavarom" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h6v4h2V5h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-2h-2v-2h-2v4H4z"/></svg>Kick</a>
 </div></div></div>
 <section id="games"><div class="label">Our games</div><div class="games-grid">
 <article class="card game-card"><img src="assets/spaceriders-new.webp?v=20261105b" style="display:block;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9;object-fit:contain;flex-shrink:0" onerror="this.onerror=null;this.src='assets/spaceriders-current-project.png'" alt="SpaceRiders: Trade & Conquer space game" loading="lazy">
@@ -42,6 +51,14 @@
 <article class="card game-card"><img src="assets/minilords.webp?v=20261224" style="display:block;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9;object-fit:contain;flex-shrink:0" alt="MiniLords — a lord and villagers with a wagon in front of a castle, cottages and a church at sunset" loading="lazy" decoding="async">
 <div class="copy"><div class="status">In development · Windows</div><h2>MiniLords</h2>
 <p>Build a medieval estate from a single wagonload, then step in as its lord. Plan your village and castle from above, walk among your people and get them through the winter.</p><a class="btn primary" href="https://studionavarom.itch.io/minilords" target="_blank" rel="noopener noreferrer">View MiniLords on itch.io</a></div></article>
+</div></section>
+<!-- News: put the newest <article> first -->
+<section id="news" aria-labelledby="news-title"><div class="label" id="news-title">News</div><div class="news-list">
+<article class="card news-item"><time datetime="2026-12-31">31 December 2026</time><h2>I'm going to stream on Kick</h2>
+<p>I've set up a Kick channel where I'll stream the development and gameplay of my games, mainly MiniLords. I make them alone, so I'm looking forward to some company. Ask me anything and tell me what you would add.</p>
+<p>I'm still getting the stream ready and there is no date for the first one yet. Follow the channel so you don't miss it, or come and say hello on <a href="https://discord.gg/n345rPBaep" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">Discord</a>.</p>
+<p style="margin:0">Miroslav</p>
+<a class="btn primary" style="margin-top:20px" href="https://kick.com/studionavarom" target="_blank" rel="noopener noreferrer">Follow on Kick</a></article>
 </div></section>
 <section id="support" aria-labelledby="support-title">
   <div class="support-shell">
@@ -74,4 +91,4 @@
       </script>
     </div>
   </div>
-</section></main><footer>© 2026 Studio Navarom. All rights reserved. · <a href="soukromi/">Soukromí / Privacy</a> · Kontakt / Contact: <a href="mailto:studionavarom@gmail.com">studionavarom@gmail.com</a> · <a href="https://youtube.com/@studionavarom" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://www.facebook.com/share/1ADokCzDpx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></footer></div></body></html>
+</section></main><footer>© 2026 Studio Navarom. All rights reserved. · <a href="soukromi/">Soukromí / Privacy</a> · Kontakt / Contact: <a href="mailto:studionavarom@gmail.com">studionavarom@gmail.com</a> · <a href="https://youtube.com/@studionavarom" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://www.facebook.com/MiniLordsGame" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://discord.gg/n345rPBaep" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://kick.com/studionavarom" target="_blank" rel="noopener noreferrer">Kick</a></footer></div></body></html>
